@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Runtime tuning",
+    "description": "Fixed 5s model-request retries (up to 1000 attempts), 272K-provider compaction policy, and subagent concurrency/inheritance defaults."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-20T11:34:00+08:00",
+  "mainPid": "99274",
+  "profileDir": "/tmp/dsh-second-home/profiles/desktop",
+  "isolatedUserData": "/tmp/dsh-second-userdata",
+  "hostProcess": [
+    "99315 99274 /Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness --expose-internals /Applications/DeepSeek Harness.app/Contents/Resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/index.js /Applications/DeepSeek Harness.app/Contents/Resources/app.asar/dsh /tmp/dsh-second-home/profiles/desktop /Applications/DeepSeek Harness.app/Contents/Resources/runtime/primary-runt"
+  ],
+  "bootLog": [
+    "Checking for update",
+    "Generated new staging user ID: 79b29213-34aa-51df-a0a3-786a1b299f02",
+    "dsh inspector: devtools://<redacted>",
+    "dsh web: http://127.0.0.1:56024/?token=<redacted>",
+    "Update for version 0.3.0-rc.4 is not available (latest version: 0.3.0-rc.4, downgrade is disallowed)."
+  ],
+  "providerStateMtime": "2026-12-20T11:34:34+0800",
+  "providerStateKeys": [
+    "pojia-codex",
+    "pojia",
+    "a3",
+    "gpt"
+  ]
+}

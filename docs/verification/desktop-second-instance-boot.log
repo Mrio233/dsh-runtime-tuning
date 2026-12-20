@@ -1,0 +1,5 @@
+Checking for update
+Generated new staging user ID: 79b29213-34aa-51df-a0a3-786a1b299f02
+dsh inspector: devtools://<redacted>
+dsh web: http://127.0.0.1:56024/?token=<redacted>
+Update for version 0.3.0-rc.4 is not available (latest version: 0.3.0-rc.4, downgrade is disallowed).

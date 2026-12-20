@@ -1,0 +1,59 @@
+{
+  "name": "dsh-runtime-tuning",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness runtime tuning: fixed-interval universal model-request retries (5s, 1000 attempts), 272K-provider compaction policy (~252K trigger) with safe summaries, and subagent defaults.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "VERIFY.md",
+    "docs",
+    "scripts",
+    "icon.svg",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": true
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check src/retry.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "retry",
+    "compaction",
+    "subagent",
+    "resilience"
+  ],
+  "author": "Mrio233",
+  "homepage": "https://github.com/Mrio233/dsh-runtime-tuning#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mrio233/dsh-runtime-tuning.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mrio233/dsh-runtime-tuning/issues"
+  }
+}

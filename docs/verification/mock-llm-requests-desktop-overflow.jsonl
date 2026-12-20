@@ -1,0 +1,15 @@
+{"ts": 1797736632.837131, "method": "GET", "path": "/v1/usage"}
+{"ts": 1797736643.035475, "method": "GET", "path": "/v1/usage"}
+{"ts": 1797736643.035553, "method": "GET", "path": "/v1/usage"}
+{"ts": 1797736643.03685, "method": "GET", "path": "/v1/sub2api/billing"}
+{"ts": 1797736643.036921, "method": "GET", "path": "/v1/sub2api/billing"}
+{"ts": 1797736643.0377002, "method": "GET", "path": "/v1/dashboard/billing/subscription"}
+{"ts": 1797736643.037766, "method": "GET", "path": "/v1/dashboard/billing/subscription"}
+{"ts": 1797736648.202435, "method": "POST", "path": "/v1/chat/completions", "scenario": "overflow_recovery", "kind": "normal", "attempt": 1, "model": "mock-llm", "stream": true}
+{"ts": 1797736648.220738, "method": "POST", "path": "/v1/chat/completions", "scenario": "overflow_recovery", "kind": "overflow_step", "attempt": 1, "model": "mock-llm", "stream": true}
+{"ts": 1797736648.229654, "method": "POST", "path": "/v1/chat/completions", "scenario": "overflow_recovery", "kind": "summary", "attempt": 1, "model": "mock-llm", "stream": true, "summary": {"max_tokens": 65536, "reasoning_effort": "low", "enhanced": true, "message_count": 6, "last_user_excerpt": "progress: what was attempted, what succeeded or failed, and the exact next steps.\\n- Recent conversation continuity: the most recent turns are retained verbatim after this summary, so avoid duplicating them while keeping the handoff coherent.\\n- Merge facts from any earlier <compacted-summary> block that remain true and drop stale details.\\nOutput only the checkpoint text; do not call any tool.\"}]"}}
+{"ts": 1797736653.24015, "method": "POST", "path": "/v1/chat/completions", "scenario": "overflow_recovery", "kind": "summary", "attempt": 2, "model": "mock-llm", "stream": true, "summary": {"max_tokens": 65536, "reasoning_effort": "low", "enhanced": true, "message_count": 6, "last_user_excerpt": "progress: what was attempted, what succeeded or failed, and the exact next steps.\\n- Recent conversation continuity: the most recent turns are retained verbatim after this summary, so avoid duplicating them while keeping the handoff coherent.\\n- Merge facts from any earlier <compacted-summary> block that remain true and drop stale details.\\nOutput only the checkpoint text; do not call any tool.\"}]"}}
+{"ts": 1797736653.261547, "method": "POST", "path": "/v1/chat/completions", "scenario": "default", "kind": "normal", "attempt": 1, "model": "mock-llm", "stream": true}
+{"ts": 1797736878.6516008, "method": "POST", "path": "/v1/chat/completions", "scenario": "overflow_recovery", "kind": "normal", "attempt": 2, "model": "mock-llm", "stream": true}
+{"ts": 1797736878.651846, "method": "POST", "path": "/v1/chat/completions", "scenario": "overflow_recovery", "kind": "normal", "attempt": 3, "model": "mock-llm", "stream": true}
+{"ts": 1797736878.685339, "method": "POST", "path": "/v1/chat/completions", "scenario": "overflow_recovery", "kind": "overflow_step", "attempt": 2, "model": "mock-llm", "stream": true}

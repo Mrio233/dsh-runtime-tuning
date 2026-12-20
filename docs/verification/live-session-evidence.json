@@ -1,0 +1,524 @@
+[
+  {
+    "session": "047301e5-4599-429b-a833-d06551583c4b",
+    "scenario": "truncated_stream",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466737,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "TRANSPORT",
+          "message": "Stream ended without finish_reason"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471739,
+        "retry": 1,
+        "retryId": "9e63129c-6c9c-41a5-b90d-030e20f94d0d"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "18fdd429-4899-445f-8f0b-a906d9c34814",
+    "scenario": "pi_ai_error",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466714,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "PI_AI_ERROR",
+          "message": "PI_AI_ERROR: adapter stream failed"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471718,
+        "retry": 1,
+        "retryId": "e66f4bce-1f5b-40c1-8acb-2074e44e3da3"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "54bc7eea-ff0f-4835-aaad-e9dae4519efc",
+    "scenario": "resp_200_json_error",
+    "headers": [
+      {
+        "provider": "retry-mock-resp",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736512111,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock-resp",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "TRANSPORT",
+          "message": "OpenAI Responses stream ended before a terminal response event"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736517112,
+        "retry": 1,
+        "retryId": "977cc8c3-79d7-4a59-8d24-578f49f4be94"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "60bca747-d659-43e5-9489-e65ecf8197e2",
+    "scenario": "protocol_error",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466713,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "TRANSPORT",
+          "message": "Stream ended without finish_reason"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471717,
+        "retry": 1,
+        "retryId": "0f2ed3ce-09d4-45ce-8402-e37fe19bba91"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "7b5082e5-18da-4aa3-b642-17824e739d40",
+    "scenario": "gateway_concurrency_limit",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466688,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "PI_AI_ERROR",
+          "message": "gateway_concurrency_limit"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471689,
+        "retry": 1,
+        "retryId": "330336dd-1478-4f1e-b0db-69b07a28f49c"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "903aae5e-98fd-4bda-aad8-2cf01c94887a",
+    "scenario": "upstream_error",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466676,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "PI_AI_ERROR",
+          "message": "upstream_error: upstream channel failed"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471677,
+        "retry": 1,
+        "retryId": "70da146f-de0a-4760-a77e-f8407025b1c0"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "93c24c76-4e1a-4204-89c2-9bac376186e4",
+    "scenario": "empty_response",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466723,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "EMPTY_RESPONSE",
+          "message": "model \"mock-llm\" returned a completed response with no content"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471738,
+        "retry": 1,
+        "retryId": "47f41cd3-2d5f-43a2-a93e-dd64bd6aadad"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "98ebe79f-57a7-4ce2-8bfa-34319d203d94",
+    "scenario": "resp_failed",
+    "headers": [
+      {
+        "provider": "retry-mock-resp",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736512110,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock-resp",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "PI_AI_ERROR",
+          "message": "upstream_error: gateway_concurrency_limit"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736517110,
+        "retry": 1,
+        "retryId": "cdd6490e-81e0-4f36-952d-83d6b8497aa8"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "a9f5024a-ded2-480c-9082-56cbddf6c0e9",
+    "scenario": "resp_protocol",
+    "headers": [
+      {
+        "provider": "retry-mock-resp",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736512104,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock-resp",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "PI_AI_ERROR",
+          "message": "upstream_error from protocol layer"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736517104,
+        "retry": 1,
+        "retryId": "3b0440bd-3fc8-4fa2-9b8e-596eae1ee77f"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "cee4ab05-f2c4-4970-81e5-ef97cb735366",
+    "scenario": "normal",
+    "headers": [
+      {
+        "provider": "retry-mock-resp",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [],
+    "retryStarted": [],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "d19fcb02-7587-4b92-916c-e71a2ed93acf",
+    "scenario": "unknown_code",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466675,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "SERVER",
+          "status": 500,
+          "message": "500: {\"message\":\"unexpected gateway failure\",\"type\":\"internal_error\",\"code\":\"SOMETHING_UNKNOWN_XYZ\"}"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471676,
+        "retry": 1,
+        "retryId": "b03e8940-5f3a-4e6b-9810-7bde41b2d4ed"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "d889dbbf-2508-40c4-aa66-1d9abdd51fe3",
+    "scenario": "overflow_recovery",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": "high"
+      },
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": "high"
+      }
+    ],
+    "retries": [],
+    "retryStarted": [],
+    "compactions": [
+      {
+        "event": "compaction/start",
+        "time": 1797736648222,
+        "compactionId": "3f3cc25a-db9a-4996-a27a-8a17a8f0a792"
+      },
+      {
+        "event": "compaction/summary",
+        "time": 1797736653243,
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 65536,
+        "shadowedTokenCount": 2106,
+        "usage": {
+          "inputTokens": 20,
+          "outputTokens": 10,
+          "totalTokens": 30
+        },
+        "summary0": "Checkpoint summary: the bash tool ran mock-overflow-tool successfully; the next step is to answer th"
+      },
+      {
+        "event": "compaction/end",
+        "time": 1797736653244,
+        "compactionId": "3f3cc25a-db9a-4996-a27a-8a17a8f0a792"
+      }
+    ],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "f1eb01d2-90d9-4961-bae6-4a4513ef1c6d",
+    "scenario": "http_429",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [
+      {
+        "time": 1797736466723,
+        "retry": 1,
+        "delayMs": 5000,
+        "mode": "always",
+        "provider": "retry-mock",
+        "policyKey": "[\"runtime-tuning\",5000,1000]",
+        "failure": {
+          "code": "RATE_LIMIT",
+          "status": 429,
+          "message": "429: {\"message\":\"rate limit exceeded\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}"
+        }
+      }
+    ],
+    "retryStarted": [
+      {
+        "time": 1797736471738,
+        "retry": 1,
+        "retryId": "f99bee1a-720d-458b-b286-6567825d35cb"
+      }
+    ],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  },
+  {
+    "session": "fe4b73b6-f0e3-4e50-a8f5-5a96913f8fd5",
+    "scenario": "normal",
+    "headers": [
+      {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": null
+      }
+    ],
+    "retries": [],
+    "retryStarted": [],
+    "compactions": [],
+    "turnEnds": [
+      {
+        "kind": "completed"
+      }
+    ]
+  }
+]

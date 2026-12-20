@@ -1,0 +1,2 @@
+sandbox_extension_issue_file failed for /Applications/DeepSeek Harness.app/Contents/Frameworks/DeepSeek Harness Helper.app/Contents/Resources: 1 (Operation not permitted)
+[99277:1220/113437.374289:ERROR:net/socket/ssl_client_socket_impl.cc:962] handshake failed; returned -1, SSL error code 1, net_error -100

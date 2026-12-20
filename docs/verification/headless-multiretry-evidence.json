@@ -1,0 +1,90 @@
+{
+  "session": "session-13007e67-35dc-47be-995f-f9ee7432ee15",
+  "events": [
+    {
+      "event": "request/header",
+      "time": 1797737542427,
+      "config": {
+        "provider": "retry-mock",
+        "model": "mock-llm",
+        "maxTokens": 12000,
+        "reasoningEffort": "high"
+      }
+    },
+    {
+      "event": "session/title",
+      "time": 1797737542429,
+      "title": "Do not call any tools.",
+      "source": {
+        "kind": "fallback"
+      }
+    },
+    {
+      "event": "session/title-llm-request",
+      "time": 1797737542430,
+      "provider": null,
+      "model": null,
+      "maxTokens": 4096
+    },
+    {
+      "event": "llm/retry",
+      "time": 1797737542480,
+      "retry": 1,
+      "delayMs": 5000,
+      "mode": "always",
+      "provider": "retry-mock",
+      "policyKey": "[\"runtime-tuning\",5000,1000]",
+      "retryId": "a1ce6fda-4a57-47e8-b9ab-3bcf7c5f64c2",
+      "failure": {
+        "code": "PI_AI_ERROR",
+        "message": "gateway_concurrency_limit: multi retry test"
+      }
+    },
+    {
+      "event": "llm/retry-started",
+      "time": 1797737547484,
+      "retry": 1,
+      "retryId": "a1ce6fda-4a57-47e8-b9ab-3bcf7c5f64c2"
+    },
+    {
+      "event": "llm/retry",
+      "time": 1797737547503,
+      "retry": 2,
+      "delayMs": 5000,
+      "mode": "always",
+      "provider": "retry-mock",
+      "policyKey": "[\"runtime-tuning\",5000,1000]",
+      "retryId": "a1ce6fda-4a57-47e8-b9ab-3bcf7c5f64c2",
+      "failure": {
+        "code": "PI_AI_ERROR",
+        "message": "gateway_concurrency_limit: multi retry test"
+      }
+    },
+    {
+      "event": "llm/retry-started",
+      "time": 1797737552504,
+      "retry": 2,
+      "retryId": "a1ce6fda-4a57-47e8-b9ab-3bcf7c5f64c2"
+    },
+    {
+      "event": "turn/end",
+      "time": 1797737552527,
+      "reason": {
+        "kind": "completed"
+      }
+    },
+    {
+      "event": "session/title",
+      "time": 1797737552531,
+      "title": "RECOVERED:multi_retry:attempt-6",
+      "source": {
+        "kind": "provider",
+        "provider": "session-title-first-prompt-llm",
+        "model": {
+          "provider": "retry-mock",
+          "model": "mock-llm"
+        }
+      }
+    }
+  ]
+}
