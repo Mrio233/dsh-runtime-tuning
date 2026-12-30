@@ -2,7 +2,7 @@
  * Host plugin: universal model-request reliability for DeepSeek Harness.
  *
  * - Agent-loop requests (main sessions, subagents, agent-team members) retry
- *   every structured request failure through the agent/request-error waterfall
+ *   every structured request failure through the agent/request-finish waterfall
  *   at a fixed interval, up to a hard attempt budget.
  * - Direct requests (compaction summaries, session titles, auto review,
  *   timeline reports) retry inside the prepended llm/stream waterfall, buffered
@@ -107,7 +107,7 @@ export function apply(ctx, rawConfig) {
 
   ctx.on('llm/stream', (options, next) => {
     if (bypass.delete(options)) return next()
-    // Agent-loop requests are retried by the agent/request-error handler below;
+    // Agent-loop requests are retried by the agent/request-finish handler below;
     // every direct caller in DSH marks its request with a purpose.
     if (options.purpose === undefined) return next()
     return directStream(options)
@@ -118,7 +118,7 @@ export function apply(ctx, rawConfig) {
     lifetimeSignal: lifetime.signal,
     logger,
   })
-  ctx.on('agent/request-error', (payload, next) => agentHandler(payload, next), { prepend: true })
+  ctx.on('agent/request-finish', (payload, next) => agentHandler(payload, next), { prepend: true })
 
   ctx.effect(() => async () => {
     lifetime.abort(new Error('runtime-tuning plugin disposed'))

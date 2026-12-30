@@ -19,9 +19,13 @@ function numberIn(block, key) {
 const INSTRUCTION_BUDGET = 1024
 
 function checkPolicy({ name, window, reserved, config }) {
-  const { thresholdRatio, headroomTokens, maxTokens: summaryMaxTokens, retainRatio } = config
-  const threshold = Math.floor(Math.min(window * thresholdRatio, window - reserved - headroomTokens))
-  const retain = Math.floor((window - reserved) * retainRatio)
+  const { thresholdRatio, headroomTokens, maxTokens: summaryMaxTokens, retainTail, retainRatio } = config
+  const threshold = Math.floor(Math.min(window * thresholdRatio, window - headroomTokens))
+  const retain = retainTail ? Math.floor((window - reserved) * retainRatio) : 0
+  const room = window - threshold
+  const margin = Math.min(32768, room / 4)
+  const fittedSummary = Math.min(summaryMaxTokens, Math.floor(room - margin))
+  assert.ok(fittedSummary >= Math.min(16384, summaryMaxTokens), name + ': summary output room is too small')
   // Normal pressure: shadowed region <= threshold - retain; summary prompt adds the
   // instruction, output is capped at summaryMaxTokens. Everything must fit the window.
   const normalWorst = threshold - retain + INSTRUCTION_BUDGET + summaryMaxTokens
@@ -40,17 +44,18 @@ test('all five presets carry the tuned compaction policy and opencode-go keeps i
   assert.equal(blocks.length, 5, 'expected compaction-basic config in all five presets')
   for (const block of blocks) {
     assert.equal(numberIn(block, 'thresholdRatio'), 0.95)
-    assert.equal(numberIn(block, 'headroomTokens'), 8192)
+    assert.equal(numberIn(block, 'headroomTokens'), 20192)
     assert.equal(numberIn(block, 'maxTokens'), 10000)
+    assert.match(block, /^\s+retainTail: true$/m)
     assert.equal(numberIn(block, 'retainRatio'), 0.16)
-    assert.equal(numberIn(block, 'compactionRetries'), 2)
     assert.equal(numberIn(block, 'maxOverflowRetries'), 2)
-    assert.match(block, /modelPolicies:\n\s+- provider: opencode-go\n\s+model: deepseek-v4\.1-flash\n\s+thresholdRatio: 0\.8\n\s+headroomTokens: 65536\n\s+maxTokens: 65536\n\s+retainRatio: 0\.16\n\s+compactionRetries: 1\n\s+maxOverflowRetries: 1/)
+    assert.match(block, /modelPolicies:\n\s+- provider: opencode-go\n\s+model: deepseek-v4\.1-flash\n\s+thresholdRatio: 0\.8\n\s+headroomTokens: 449536\n\s+maxTokens: 65536\n\s+retainTail: true\n\s+retainRatio: 0\.16\n\s+maxOverflowRetries: 1/)
   }
+  assert.doesNotMatch(patch, /compactionRetries/, 'DSH 0.4 rejects the removed compactionRetries key')
 })
 
 test('compaction triggers near 256K and summary prompt + output stay inside the target windows', () => {
-  const config = { thresholdRatio: 0.95, headroomTokens: 8192, maxTokens: 10000, retainRatio: 0.16 }
+  const config = { thresholdRatio: 0.95, headroomTokens: 20192, maxTokens: 10000, retainTail: true, retainRatio: 0.16 }
   const gpt = checkPolicy({ name: 'target 272K', window: 272000, reserved: 12000, config })
   assert.deepEqual(gpt, { threshold: 251808, retain: 41600, normalWorst: 221232, overflowWorst: 271024 })
   const a3 = checkPolicy({ name: 'a3 271K', window: 271000, reserved: 12000, config })
@@ -58,7 +63,7 @@ test('compaction triggers near 256K and summary prompt + output stay inside the 
 })
 
 test('opencode-go stays on its original 1M / 384K policy', () => {
-  const config = { thresholdRatio: 0.8, headroomTokens: 65536, maxTokens: 65536, retainRatio: 0.16 }
+  const config = { thresholdRatio: 0.8, headroomTokens: 449536, maxTokens: 65536, retainTail: true, retainRatio: 0.16 }
   const result = checkPolicy({ name: 'opencode-go 1M', window: 1000000, reserved: 384000, config })
   assert.deepEqual(result, { threshold: 550464, retain: 98560, normalWorst: 518464, overflowWorst: 682560 })
 })

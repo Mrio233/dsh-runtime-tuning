@@ -1,0 +1,101 @@
+{
+  "sampledAt": "2026-12-30T15:18:15.790Z",
+  "dshVersion": "0.4.0-rc.2",
+  "bundles": [
+    {
+      "name": "dsh-provider-model-limits",
+      "version": "0.2.0",
+      "enabled": true,
+      "source": "link:/Users/mrio/task/project/dsh-provider-model-limits",
+      "rows": [
+        {
+          "rowId": "provider-model-limits",
+          "moduleName": "dsh-provider-model-limits",
+          "entryId": "include:provider-model-limits"
+        }
+      ],
+      "overrides": []
+    },
+    {
+      "name": "dsh-runtime-tuning",
+      "version": "0.1.0",
+      "enabled": true,
+      "source": "link:/Users/mrio/task/project/dsh-runtime-tuning",
+      "rows": [
+        {
+          "rowId": "runtime-tuning",
+          "moduleName": "dsh-runtime-tuning",
+          "entryId": "include:runtime-tuning"
+        }
+      ],
+      "overrides": [
+        "llm-retry",
+        "preset-standard",
+        "preset-chat",
+        "preset-ptc",
+        "preset-minimal",
+        "preset-cordis"
+      ]
+    },
+    {
+      "name": "@local/macfleet-mcp",
+      "enabled": true,
+      "source": "link:/Volumes/Data/project/belender处理/macfleet-mcp",
+      "error": {
+        "code": "operation-error",
+        "diagnostic": "dsh: cannot resolve profile bundle \"@local/macfleet-mcp\" from the dsh installation or /Users/mrio/.dsh/profiles/desktop; run 'dsh plugin --profile desktop install' if its dependency is not installed"
+      },
+      "rows": [],
+      "overrides": []
+    }
+  ],
+  "plugins": [
+    {
+      "entryId": "include:llm-retry",
+      "moduleName": "@deepseek-ai/dsh-llm-retry",
+      "enabled": false,
+      "fiberPhase": null,
+      "patchId": "llm-retry"
+    },
+    {
+      "entryId": "include:compaction-basic",
+      "moduleName": "@deepseek-ai/dsh-compaction-basic",
+      "enabled": false,
+      "fiberPhase": null,
+      "patchId": "compaction-basic"
+    },
+    {
+      "entryId": "include:preset-standard",
+      "moduleName": "@deepseek-ai/dsh-agent-preset",
+      "enabled": true,
+      "fiberPhase": "active",
+      "patchId": "preset-standard"
+    },
+    {
+      "entryId": "include:preset-ptc",
+      "moduleName": "@deepseek-ai/dsh-agent-preset",
+      "enabled": true,
+      "fiberPhase": "active",
+      "patchId": "preset-ptc"
+    },
+    {
+      "entryId": "include:provider-model-limits",
+      "moduleName": "dsh-provider-model-limits",
+      "enabled": true,
+      "fiberPhase": "active",
+      "patchId": "provider-model-limits"
+    },
+    {
+      "entryId": "include:runtime-tuning",
+      "moduleName": "dsh-runtime-tuning",
+      "enabled": true,
+      "fiberPhase": "active",
+      "patchId": "runtime-tuning"
+    }
+  ],
+  "unaddressedMissingBundle": {
+    "name": "@local/macfleet-mcp",
+    "availability": "missing",
+    "reason": "source path /Volumes/Data/project/belender处理/macfleet-mcp is unavailable; unrelated to the two fixed plugins"
+  }
+}

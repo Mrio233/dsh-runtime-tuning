@@ -1,4 +1,4 @@
-# dsh-runtime-tuning bundle patch (generated for DSH 0.3.0-rc.4)
+# dsh-runtime-tuning bundle patch (generated for DSH 0.4.0-rc.2)
 # - disables the built-in dsh-llm-retry policy executor (replaced by runtime-tuning)
 # - inserts the runtime-tuning host plugin
 # - overrides all shipped agent presets to tune compaction-basic; every other
@@ -31,6 +31,8 @@
         name: '@deepseek-ai/dsh-persona'
         config:
           prefix: You are a coding agent powered by the {{model}} model.
+      - id: progress-updates
+        name: '@deepseek-ai/dsh-progress-updates'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -96,19 +98,19 @@
             name: '@deepseek-ai/dsh-compaction-basic'
             config:
               thresholdRatio: 0.95
-              headroomTokens: 8192
+              headroomTokens: 20192
               maxTokens: 10000
+              retainTail: true
               retainRatio: 0.16
-              compactionRetries: 2
               maxOverflowRetries: 2
               modelPolicies:
                 - provider: opencode-go
                   model: deepseek-v4.1-flash
                   thresholdRatio: 0.8
-                  headroomTokens: 65536
+                  headroomTokens: 449536
                   maxTokens: 65536
+                  retainTail: true
                   retainRatio: 0.16
-                  compactionRetries: 1
                   maxOverflowRetries: 1
           - id: command-compact
             name: '@deepseek-ai/dsh-command-compact'
@@ -118,34 +120,22 @@
               thresholdChars: 8192
               headChars: 4096
               tailChars: 1024
-      - id: delegation
-        name: cordis:group
-        group: true
-        isolate:
-          workflowEngine: true
+      - id: tool-subagent-control
+        name: '@deepseek-ai/dsh-tool-subagent-control'
         config:
-          - id: tool-subagent-control
-            name: '@deepseek-ai/dsh-tool-subagent-control'
-            config:
-              interrupt: false
-          - id: tool-subagent
-            name: '@deepseek-ai/dsh-tool-subagent'
-            config:
-              provider: spawn
-              toolName: subagent
-              modelSelection: true
-              modelDiscovery: true
-          - id: tool-subagent-fork
-            name: '@deepseek-ai/dsh-tool-subagent'
-            config:
-              provider: fork
-              toolName: subagent_fork
-          - id: workflow-ptc
-            name: '@deepseek-ai/dsh-workflow-ptc'
-            config:
-              provider: spawn
-          - id: tool-workflow
-            name: '@deepseek-ai/dsh-tool-workflow'
+          interrupt: false
+      - id: tool-subagent
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: spawn
+          toolName: subagent
+          modelSelection: true
+          modelDiscovery: true
+      - id: tool-subagent-fork
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: fork
+          toolName: subagent_fork
       - id: tool-ask-user
         name: '@deepseek-ai/dsh-tool-ask-user'
       - id: tool-todo
@@ -208,19 +198,19 @@
             name: '@deepseek-ai/dsh-compaction-basic'
             config:
               thresholdRatio: 0.95
-              headroomTokens: 8192
+              headroomTokens: 20192
               maxTokens: 10000
+              retainTail: true
               retainRatio: 0.16
-              compactionRetries: 2
               maxOverflowRetries: 2
               modelPolicies:
                 - provider: opencode-go
                   model: deepseek-v4.1-flash
                   thresholdRatio: 0.8
-                  headroomTokens: 65536
+                  headroomTokens: 449536
                   maxTokens: 65536
+                  retainTail: true
                   retainRatio: 0.16
-                  compactionRetries: 1
                   maxOverflowRetries: 1
           - id: command-compact
             name: '@deepseek-ai/dsh-command-compact'
@@ -236,6 +226,8 @@
         name: '@deepseek-ai/dsh-persona'
         config:
           prefix: You are a coding agent powered by the {{model}} model.
+      - id: progress-updates
+        name: '@deepseek-ai/dsh-progress-updates'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -301,19 +293,19 @@
             name: '@deepseek-ai/dsh-compaction-basic'
             config:
               thresholdRatio: 0.95
-              headroomTokens: 8192
+              headroomTokens: 20192
               maxTokens: 10000
+              retainTail: true
               retainRatio: 0.16
-              compactionRetries: 2
               maxOverflowRetries: 2
               modelPolicies:
                 - provider: opencode-go
                   model: deepseek-v4.1-flash
                   thresholdRatio: 0.8
-                  headroomTokens: 65536
+                  headroomTokens: 449536
                   maxTokens: 65536
+                  retainTail: true
                   retainRatio: 0.16
-                  compactionRetries: 1
                   maxOverflowRetries: 1
           - id: command-compact
             name: '@deepseek-ai/dsh-command-compact'
@@ -323,36 +315,22 @@
               thresholdChars: 8192
               headChars: 4096
               tailChars: 1024
-      - id: delegation
-        name: cordis:group
-        group: true
-        isolate:
-          workflowEngine: true
+      - id: tool-subagent-control
+        name: '@deepseek-ai/dsh-tool-subagent-control'
         config:
-          - id: tool-subagent-control
-            name: '@deepseek-ai/dsh-tool-subagent-control'
-            config:
-              interrupt: false
-          - id: tool-subagent
-            name: '@deepseek-ai/dsh-tool-subagent'
-            config:
-              provider: spawn
-              toolName: subagent
-              modelSelection: true
-              modelDiscovery: true
-          - id: tool-subagent-fork
-            name: '@deepseek-ai/dsh-tool-subagent'
-            config:
-              provider: fork
-              toolName: subagent_fork
-          - id: workflow-ptc
-            name: '@deepseek-ai/dsh-workflow-ptc'
-            disabled: true
-            config:
-              provider: spawn
-          - id: tool-workflow
-            name: '@deepseek-ai/dsh-tool-workflow'
-            disabled: true
+          interrupt: false
+      - id: tool-subagent
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: spawn
+          toolName: subagent
+          modelSelection: true
+          modelDiscovery: true
+      - id: tool-subagent-fork
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: fork
+          toolName: subagent_fork
       - id: tool-ask-user
         name: '@deepseek-ai/dsh-tool-ask-user'
       - id: tool-todo
@@ -407,19 +385,19 @@
             name: '@deepseek-ai/dsh-compaction-basic'
             config:
               thresholdRatio: 0.95
-              headroomTokens: 8192
+              headroomTokens: 20192
               maxTokens: 10000
+              retainTail: true
               retainRatio: 0.16
-              compactionRetries: 2
               maxOverflowRetries: 2
               modelPolicies:
                 - provider: opencode-go
                   model: deepseek-v4.1-flash
                   thresholdRatio: 0.8
-                  headroomTokens: 65536
+                  headroomTokens: 449536
                   maxTokens: 65536
+                  retainTail: true
                   retainRatio: 0.16
-                  compactionRetries: 1
                   maxOverflowRetries: 1
           - id: command-compact
             name: '@deepseek-ai/dsh-command-compact'
@@ -483,6 +461,8 @@
           prefix: >-
             You are a coding agent powered by the {{model}} model.
             You help the user customize DeepSeek Harness itself.
+      - id: progress-updates
+        name: '@deepseek-ai/dsh-progress-updates'
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -541,19 +521,19 @@
             name: '@deepseek-ai/dsh-compaction-basic'
             config:
               thresholdRatio: 0.95
-              headroomTokens: 8192
+              headroomTokens: 20192
               maxTokens: 10000
+              retainTail: true
               retainRatio: 0.16
-              compactionRetries: 2
               maxOverflowRetries: 2
               modelPolicies:
                 - provider: opencode-go
                   model: deepseek-v4.1-flash
                   thresholdRatio: 0.8
-                  headroomTokens: 65536
+                  headroomTokens: 449536
                   maxTokens: 65536
+                  retainTail: true
                   retainRatio: 0.16
-                  compactionRetries: 1
                   maxOverflowRetries: 1
           - id: command-compact
             name: '@deepseek-ai/dsh-command-compact'
@@ -563,34 +543,22 @@
               thresholdChars: 8192
               headChars: 4096
               tailChars: 1024
-      - id: delegation
-        name: cordis:group
-        group: true
-        isolate:
-          workflowEngine: true
+      - id: tool-subagent-control
+        name: '@deepseek-ai/dsh-tool-subagent-control'
         config:
-          - id: tool-subagent-control
-            name: '@deepseek-ai/dsh-tool-subagent-control'
-            config:
-              interrupt: false
-          - id: tool-subagent
-            name: '@deepseek-ai/dsh-tool-subagent'
-            config:
-              provider: spawn
-              toolName: subagent
-              modelSelection: true
-              modelDiscovery: true
-          - id: tool-subagent-fork
-            name: '@deepseek-ai/dsh-tool-subagent'
-            config:
-              provider: fork
-              toolName: subagent_fork
-          - id: workflow-ptc
-            name: '@deepseek-ai/dsh-workflow-ptc'
-            config:
-              provider: spawn
-          - id: tool-workflow
-            name: '@deepseek-ai/dsh-tool-workflow'
+          interrupt: false
+      - id: tool-subagent
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: spawn
+          toolName: subagent
+          modelSelection: true
+          modelDiscovery: true
+      - id: tool-subagent-fork
+        name: '@deepseek-ai/dsh-tool-subagent'
+        config:
+          provider: fork
+          toolName: subagent_fork
       - id: tool-ask-user
         name: '@deepseek-ai/dsh-tool-ask-user'
       - id: tool-todo

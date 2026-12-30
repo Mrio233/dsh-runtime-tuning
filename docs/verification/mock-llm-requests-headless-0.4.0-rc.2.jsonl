@@ -1,0 +1,6 @@
+{"ts": 1798643699.60954, "method": "POST", "path": "/v1/chat/completions", "scenario": "multi_retry", "kind": "normal", "attempt": 1, "model": "mock-llm", "stream": true}
+{"ts": 1798643699.609637, "method": "POST", "path": "/v1/chat/completions", "scenario": "multi_retry", "kind": "normal", "attempt": 2, "model": "mock-llm", "stream": true}
+{"ts": 1798643704.6325881, "method": "POST", "path": "/v1/chat/completions", "scenario": "multi_retry", "kind": "normal", "attempt": 3, "model": "mock-llm", "stream": true}
+{"ts": 1798643704.632894, "method": "POST", "path": "/v1/chat/completions", "scenario": "multi_retry", "kind": "normal", "attempt": 4, "model": "mock-llm", "stream": true}
+{"ts": 1798643709.65182, "method": "POST", "path": "/v1/chat/completions", "scenario": "multi_retry", "kind": "normal", "attempt": 5, "model": "mock-llm", "stream": true}
+{"ts": 1798643709.652069, "method": "POST", "path": "/v1/chat/completions", "scenario": "multi_retry", "kind": "normal", "attempt": 6, "model": "mock-llm", "stream": true}

@@ -205,15 +205,18 @@ test('direct retry delivers enhanced compaction request to the adapter', async (
   assert.match(sent.messages.at(-1).content[0].text, /ADDITIONAL CHECKPOINT RETENTION REQUIREMENTS/)
 })
 
-const agentPayload = (agent, over = {}) => ({
-  agent,
-  turn: 1,
-  step: 1,
-  provider: 'mock-provider',
-  failure: { code: 'UNKNOWN_CUSTOM_CODE', message: 'boom' },
-  signal: new AbortController().signal,
-  ...over,
-})
+const agentPayload = (agent, over = {}) => {
+  const { failure, provider, ...rest } = over
+  return {
+    agent,
+    turn: 1,
+    step: 1,
+    config: { provider: provider ?? 'mock-provider', model: 'mock-model' },
+    reason: { kind: 'error', failure: failure ?? { code: 'UNKNOWN_CUSTOM_CODE', message: 'boom' } },
+    signal: new AbortController().signal,
+    ...rest,
+  }
+}
 
 test('agent retry handler retries every failure code at fixed 5s regardless of whitelist', async () => {
   const delays = []
@@ -231,6 +234,22 @@ test('agent retry handler retries every failure code at fixed 5s regardless of w
   }
   assert.equal(delays.length, codes.length)
   assert.ok(delays.every(delay => delay === 5000), 'fixed 5000ms delay, no backoff/jitter')
+})
+test('agent retry handler delegates successful finishes and max-tokens cuts without waiting', async () => {
+  let sleeps = 0
+  let nextCalls = 0
+  const handler = createAgentRetryHandler({
+    config: { delayMs: 5000, maxRetries: 1000 },
+    lifetimeSignal: new AbortController().signal,
+    logger: { info() {}, warn() {} },
+    sleepFn: async () => { sleeps += 1; return true },
+  })
+  const next = async () => { nextCalls += 1; return { kind: 'retry' } }
+  for (const reason of [{ kind: 'stop' }, { kind: 'max-tokens', maxTokens: 1000 }, { kind: 'tool-calls' }]) {
+    assert.deepEqual(await handler(agentPayload({ id: 'ok' }, { reason }), next), { kind: 'retry' })
+  }
+  assert.equal(nextCalls, 3)
+  assert.equal(sleeps, 0, 'non-failure finishes must never enter the retry wait')
 })
 
 test('agent retry handler caps at maxRetries, resets per step, and honors downstream recovery', async () => {

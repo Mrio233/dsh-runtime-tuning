@@ -3,7 +3,7 @@
  *
  * Two paths cover every model request in the Host:
  *  - agent-loop requests (main sessions, subagents, agent-team members) retry
- *    through the `agent/request-error` waterfall, so each failed attempt stays
+ *    through the `agent/request-finish` waterfall, so each failed attempt stays
  *    isolated by the agent loop;
  *  - direct requests (compaction summaries, session titles, auto review,
  *    timeline reports) retry inside the `llm/stream` waterfall, buffering one
@@ -310,15 +310,22 @@ export async function* resilientDirectStream({
 
 /**
  * Agent-level retry controller for main sessions, subagents, and agent-team
- * members. It calls the downstream waterfall first so compaction and image
- * offload recoveries can return an immediate `retry`; only when downstream
- * declines does it schedule the fixed 5s retry, up to maxRetries.
+ * members on the `agent/request-finish` waterfall. It delegates first so
+ * compaction and image-offload recoveries can return an immediate `retry`,
+ * and only schedules the fixed 5s retry when an attempt failed and downstream
+ * declined. Successful attempts always delegate untouched; in particular a
+ * `max-tokens` cut that compaction wants to resend must not be treated as an
+ * error by this plugin.
  */
 export function createAgentRetryHandler({ config, lifetimeSignal, logger, sleepFn = sleep }) {
   const states = new WeakMap()
-  return async function handleRequestError(payload, next) {
-    const { agent, turn, step, provider, failure, signal } = payload
+  return async function handleRequestFinish(payload, next) {
+    const { agent, turn, step, config: callConfig, reason, signal } = payload
+    if (reason?.kind !== 'error' && reason?.kind !== 'aborted') return next()
     if (signal?.aborted || lifetimeSignal?.aborted) return next()
+    const provider = callConfig?.provider ?? 'unknown'
+    const model = callConfig?.model
+    const failure = reason.failure ?? {}
     let downstream
     let downstreamError
     try {
@@ -331,7 +338,7 @@ export function createAgentRetryHandler({ config, lifetimeSignal, logger, sleepF
     if (downstream !== undefined && downstream !== null) return downstream
     if (downstreamError !== undefined) {
       try {
-        logger?.warn?.(`runtime-tuning: downstream request-error recovery failed: ${short(downstreamError?.message ?? String(downstreamError))}`)
+        logger?.warn?.(`runtime-tuning: downstream request-finish recovery failed: ${short(downstreamError?.message ?? String(downstreamError))}`)
       } catch {
         // best effort logging only
       }
@@ -351,9 +358,10 @@ export function createAgentRetryHandler({ config, lifetimeSignal, logger, sleepF
       maxRetries: config.maxRetries,
       delayMs: config.delayMs,
       provider,
+      ...(model === undefined ? {} : { model }),
       turn,
       step,
-      failure: failureOfThrown({ failure: failureData }),
+      failure: failureData,
     }
     logRetry(logger, info)
     const retryId = state.retryId ??= randomUUID()

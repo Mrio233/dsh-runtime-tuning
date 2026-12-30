@@ -10,7 +10,7 @@ const errorFinish = (code, message = 'provider failed') => ({
 })
 
 function makeHarness() {
-  const hooks = { 'llm/stream': [], 'agent/request-error': [] }
+  const hooks = { 'llm/stream': [], 'agent/request-finish': [] }
   const cleanups = []
   const info = []
   const warn = []
@@ -62,12 +62,12 @@ function makeHarness() {
     hooks,
     setAdapter(fn) { adapter = fn },
     setModelInfo(fn) { ctx.llm.resolveModelInfo = fn },
-    agentError(payload) {
-      return dispatch('agent/request-error', payload, () => undefined)
+    agentFinish(payload) {
+      return dispatch('agent/request-finish', payload, () => undefined)
     },
     async cleanup() {
       hooks['llm/stream'] = []
-      hooks['agent/request-error'] = []
+      hooks['agent/request-finish'] = []
       for (const cleanupFn of cleanups.splice(0)) await cleanupFn()
     },
   }
@@ -87,7 +87,7 @@ test('apply registers prepended hooks and validates config', async () => {
   const harness = makeHarness()
   apply(harness.ctx, { delayMs: 5, maxRetries: 2 })
   assert.equal(harness.hooks['llm/stream'].length, 1)
-  assert.equal(harness.hooks['agent/request-error'].length, 1)
+  assert.equal(harness.hooks['agent/request-finish'].length, 1)
   await harness.cleanup()
   assert.equal(harness.hooks['llm/stream'].length, 0)
   assert.throws(() => apply(harness.ctx, { delayMs: -5 }), /delayMs/)
@@ -134,7 +134,7 @@ test('direct requests are retried through llm/stream; normal text with error wor
   assert.doesNotMatch(JSON.stringify(normal), /ADDITIONAL CHECKPOINT RETENTION REQUIREMENTS/)
 })
 
-test('agent-loop requests pass through and retry via agent/request-error at fixed delay', async () => {
+test('agent-loop requests pass through and retry via agent/request-finish at fixed delay', async () => {
   const harness = makeHarness()
   apply(harness.ctx, { delayMs: 20, maxRetries: 3 })
   let attempts = 0
@@ -155,12 +155,12 @@ test('agent-loop requests pass through and retry via agent/request-error at fixe
     agent,
     turn: 1,
     step: 1,
-    provider: 'mock-provider',
-    failure: { code: 'gateway_concurrency_limit', message: 'gateway_concurrency_limit' },
+    config: { provider: 'mock-provider', model: 'mock-model' },
+    reason: { kind: 'error', failure: { code: 'gateway_concurrency_limit', message: 'gateway_concurrency_limit' } },
     signal: new AbortController().signal,
   }
   const at = Date.now()
-  const decision = await harness.agentError(payload)
+  const decision = await harness.agentFinish(payload)
   assert.deepEqual(decision, { kind: 'retry' })
   assert.ok(Date.now() - at >= 18, 'must wait the configured fixed delay')
   const chunks = []
@@ -173,11 +173,12 @@ test('agent-loop requests pass through and retry via agent/request-error at fixe
 test('downstream compaction/image-offload retry returns immediately without 5s wait; cleanup aborts pending retries', async () => {
   const harness = makeHarness()
   apply(harness.ctx, { delayMs: 5000, maxRetries: 3 })
-  harness.hooks['agent/request-error'].push({ fn: () => Promise.resolve({ kind: 'retry' }) })
+  harness.hooks['agent/request-finish'].push({ fn: () => Promise.resolve({ kind: 'retry' }) })
   const before = Date.now()
-  const decision = await harness.agentError({
-    agent: { id: 'a' }, turn: 1, step: 1, provider: 'p',
-    failure: { code: 'CONTEXT_WINDOW_EXCEEDED', message: 'too long' }, signal: new AbortController().signal,
+  const decision = await harness.agentFinish({
+    agent: { id: 'a' }, turn: 1, step: 1, config: { provider: 'p', model: 'm' },
+    reason: { kind: 'error', failure: { code: 'CONTEXT_WINDOW_EXCEEDED', message: 'too long' } },
+    signal: new AbortController().signal,
   })
   assert.deepEqual(decision, { kind: 'retry' })
   assert.ok(Date.now() - before < 1000, 'downstream recovery must not wait for our fixed delay')
@@ -193,6 +194,22 @@ test('downstream compaction/image-offload retry returns immediately without 5s w
   await harness.cleanup()
   await assert.rejects(pending, err => err.name === 'AbortError')
   assert.ok(Date.now() - at < 2000, 'cleanup must cancel the pending retry wait')
+})
+test('successful finishes and max-tokens cuts delegate without scheduling a retry', async () => {
+  const harness = makeHarness()
+  apply(harness.ctx, { delayMs: 5000, maxRetries: 3 })
+  let nextCalls = 0
+  harness.hooks['agent/request-finish'].push({ fn: async () => { nextCalls += 1; return { kind: 'retry' } } })
+  const before = Date.now()
+  const decision = await harness.agentFinish({
+    agent: { id: 'ok' }, turn: 1, step: 1, config: { provider: 'p', model: 'm' },
+    reason: { kind: 'max-tokens', maxTokens: 1000 },
+    signal: new AbortController().signal,
+  })
+  assert.deepEqual(decision, { kind: 'retry' })
+  assert.equal(nextCalls, 1)
+  assert.ok(Date.now() - before < 1000, 'a max-tokens cut must not wait for the failure delay')
+  await harness.cleanup()
 })
 test('compaction summaries use the lowest supported reasoning effort; inherit mode leaves it untouched', async () => {
   for (const summaryReasoning of ['lowest', 'inherit']) {

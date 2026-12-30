@@ -7,20 +7,24 @@ const out = process.env.OUT ?? '/Users/mrio/task/project/dsh-runtime-tuning/cord
 
 const COMPACTION = {
   thresholdRatio: 0.95,
-  headroomTokens: 8192,
+  // DSH 0.4 no longer deducts the request output cap from the pressure
+  // trigger. Keep the old 272K trigger (251,808) by carrying the 12,000-token
+  // output reservation plus the old 8,192-token headroom in headroomTokens.
+  headroomTokens: 20192,
   maxTokens: 10000,
+  retainTail: true,
   retainRatio: 0.16,
-  compactionRetries: 2,
   maxOverflowRetries: 2,
   modelPolicies: [
     {
       provider: 'opencode-go',
       model: 'deepseek-v4.1-flash',
       thresholdRatio: 0.8,
-      headroomTokens: 65536,
+      // Old trigger: 1M - 384K output reservation - 65,536 headroom = 550,464.
+      headroomTokens: 449536,
       maxTokens: 65536,
+      retainTail: true,
       retainRatio: 0.16,
-      compactionRetries: 1,
       maxOverflowRetries: 1,
     },
   ],
@@ -30,14 +34,14 @@ function compactionLines(indent) {
   const pad = ' '.repeat(indent)
   const child = pad + '  '
   const lines = [pad + 'config:']
-  for (const key of ['thresholdRatio', 'headroomTokens', 'maxTokens', 'retainRatio', 'compactionRetries', 'maxOverflowRetries']) {
+  for (const key of ['thresholdRatio', 'headroomTokens', 'maxTokens', 'retainTail', 'retainRatio', 'maxOverflowRetries']) {
     lines.push(`${child}${key}: ${COMPACTION[key]}`)
   }
   lines.push(`${child}modelPolicies:`)
   for (const policy of COMPACTION.modelPolicies) {
     lines.push(`${child}  - provider: ${policy.provider}`)
     lines.push(`${child}    model: ${policy.model}`)
-    for (const key of ['thresholdRatio', 'headroomTokens', 'maxTokens', 'retainRatio', 'compactionRetries', 'maxOverflowRetries']) {
+    for (const key of ['thresholdRatio', 'headroomTokens', 'maxTokens', 'retainTail', 'retainRatio', 'maxOverflowRetries']) {
       lines.push(`${child}    ${key}: ${policy[key]}`)
     }
   }
@@ -66,7 +70,7 @@ function overrideFromPreset(name, text) {
   return outLines.join('\n').replace(/\n+$/, '')
 }
 
-const header = `# dsh-runtime-tuning bundle patch (generated for DSH 0.3.0-rc.4)
+const header = `# dsh-runtime-tuning bundle patch (generated for DSH 0.4.0-rc.2)
 # - disables the built-in dsh-llm-retry policy executor (replaced by runtime-tuning)
 # - inserts the runtime-tuning host plugin
 # - overrides all shipped agent presets to tune compaction-basic; every other

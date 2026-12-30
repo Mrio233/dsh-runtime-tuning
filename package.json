@@ -1,6 +1,6 @@
 {
   "name": "dsh-runtime-tuning",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness runtime tuning: fixed-interval universal model-request retries (5s, 1000 attempts), 272K-provider compaction policy (~252K trigger) with safe summaries, and subagent defaults.",
   "type": "module",
   "main": "./index.js",
@@ -30,7 +30,7 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4",
+    "dsh": "^0.4.0-rc.2",
     "node": ">=22.19"
   },
   "scripts": {
